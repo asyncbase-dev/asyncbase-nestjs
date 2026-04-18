@@ -55,11 +55,10 @@ export class AsyncBaseExplorer implements OnApplicationBootstrap, OnApplicationS
       }
 
       this.log.log(
-        `starting consume loop: ${wrapper.metatype.name}.${handlerName} → queue=${meta.queue} group=${meta.options.group} waitSeconds=${meta.options.waitSeconds} batchSize=${meta.options.batchSize}`,
+        `starting consume loop: ${wrapper.metatype.name}.${handlerName} → queue=${meta.queue} group=${meta.options.group}`,
       )
       this.loops.push(this.runLoop(wrapper.instance, handlerName, meta))
     }
-    this.log.log(`bootstrap complete — ${this.loops.length} consumer loop(s) active`)
   }
 
   async onApplicationShutdown(): Promise<void> {
